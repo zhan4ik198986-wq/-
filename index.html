@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI здоровье школьника</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#6dd5ed,#2193b0);
+    margin:0;
+}
+.container {
+    max-width:500px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+h2 {
+    text-align:center;
+}
+input, select, button {
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+button {
+    background:#4CAF50;
+    color:white;
+    font-size:16px;
+}
+.result {
+    margin-top:15px;
+    padding:15px;
+    background:#e8f5e9;
+    border-radius:10px;
+}
+img {
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🤖 ИИ-помощник здоровья</h2>
+
+<input id="age" type="number" placeholder="Возраст">
+<input id="height" type="number" placeholder="Рост (см)">
+<input id="weight" type="number" placeholder="Вес (кг)">
+<input id="pulse" type="number" placeholder="Пульс">
+
+<select id="posture">
+<option value="норма">Осанка нормальная</option>
+<option value="плохо">Есть нарушения осанки</option>
+</select>
+
+<input id="activity" type="number" placeholder="Активность (часы)">
+<input id="screen" type="number" placeholder="Гаджеты (часы)">
+
+<input id="question" placeholder="Задай вопрос (например: болит спина)">
+
+<button onclick="analyze()">Получить рекомендации</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function analyze(){
+
+let age = document.getElementById("age").value;
+let h = document.getElementById("height").value/100;
+let w = document.getElementById("weight").value;
+let pulse = document.getElementById("pulse").value;
+let activity = document.getElementById("activity").value;
+let posture = document.getElementById("posture").value;
+let screen = document.getElementById("screen").value;
+let q = document.getElementById("question").value.toLowerCase();
+
+let bmi = w/(h*h);
+
+let text = "<b>🔍 Анализ:</b><br>";
+text += "Возраст: " + age + "<br>";
+text += "ИМТ: " + bmi.toFixed(1) + "<br>";
+
+/* пояснения */
+if(bmi<18.5){
+text+="Недостаток массы — организму не хватает энергии<br>";
+}else if(bmi<=24.9){
+text+="Норма — развитие соответствует возрасту<br>";
+}else{
+text+="Избыточная масса — нагрузка на организм<br>";
+}
+
+if(activity<1){
+text+="Низкая активность — риск гиподинамии<br>";
+}else{
+text+="Достаточная активность<br>";
+}
+
+if(pulse>90){
+text+="Высокий пульс — низкая выносливость<br>";
+}else{
+text+="Пульс в норме<br>";
+}
+
+if(posture=="плохо"){
+text+="Есть нарушение осанки<br>";
+}else{
+text+="Осанка в норме<br>";
+}
+
+if(screen>5){
+text+="Много времени за гаджетами<br>";
+}
+
+/* рекомендации */
+text+="<br><b>📋 Рекомендации:</b><br>";
+
+if(activity<1) text+="• Двигаться не менее 1 часа в день<br>";
+if(bmi>25) text+="• Контроль питания<br>";
+if(pulse>90) text+="• Кардио нагрузки<br>";
+if(posture=="плохо") text+="• Упражнения для спины<br>";
+if(screen>5) text+="• Ограничить гаджеты<br>";
+
+/* комплекс */
+text+="<br><b>🏃 Комплекс упражнений (10 минут):</b><br>";
+text+="Разминка — 1 мин<br>";
+text+="Приседания — 15 раз ×2<br>";
+text+="Планка — 20–30 сек ×2<br>";
+text+="Лодочка — 10 раз ×2<br>";
+text+="Прыжки — 30 сек ×2<br>";
+text+="Растяжка — 2 мин<br>";
+
+/* картинки */
+text+="<br><b>📷 Примеры:</b><br>";
+text+='<img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Squat_exercise.jpg">';
+text+='<img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Plank_exercise.jpg">';
+
+/* ИИ ответы */
+text+="<br><b>🤖 Ответ ИИ:</b><br>";
+
+if(q.includes("спина")){
+text+="Рекомендуются упражнения для осанки и укрепления спины<br>";
+}
+else if(q.includes("устал")){
+text+="Нужно больше отдыха и умеренная физическая активность<br>";
+}
+else if(q.includes("вес")){
+text+="Рекомендуется баланс питания и движение<br>";
+}
+else if(q!=""){
+text+="Рекомендуется вести активный образ жизни<br>";
+}
+
+text+="<br><i>Это не медицинская рекомендация</i>";
+
+document.getElementById("result").innerHTML=text;
+}
+</script>
+
+</body>
+</html>
